@@ -1,0 +1,67 @@
+1. Utilizarea imaginilor cu și fără transparență în texturare – ce se observă?
+
+Texturi fără canal alfa (JPEG, PNG fără transparență):
+
+Imaginea este aplicată complet pe suprafața obiectului, fără zone care lasă să se vadă fundalul.
+
+Obiectul rămâne opac în totalitate.
+
+Texturi cu transparență (PNG/TGA cu alfa):
+
+Porțiunile transparente ale imaginii permit vizualizarea elementelor din spatele obiectului.
+
+Pentru ca transparența să fie redată corect, este necesar blending-ul (de ex. glEnable(GL_BLEND) și o funcție de amestecare corectă).
+
+Dacă blending-ul nu este configurat, zonele transparente pot fi afișate greșit (de exemplu ca negru sau cu margini dure).
+
+
+2. Formate de imagine utilizabile pentru texturare în OpenGL
+
+OpenGL nu citește direct fișiere, ci doar datele de pixeli deja încărcate în memorie, deci formatul de fișier depinde de biblioteca folosită pentru decodare. Cele mai frecvente sunt:
+
+PNG – calitate ridicată, suportă canal alfa.
+
+JPEG/JPG – fără transparență, foarte folosit pentru imagini fotografice.
+
+BMP – necomprimat, foarte simplu de procesat.
+
+TGA – adesea utilizat în aplicații grafice; include alfa.
+
+GIF – folosit rar din cauza paletei limitate.
+
+OpenGL lucrează intern cu formate ca GL_RGB, GL_RGBA, indiferent de tipul fișierului inițial.
+
+
+3. Efectul modificării culorii (RGB) asupra unui obiect texturat
+
+Rezultatul depinde de modul de combinare a texturii cu culoarea:
+
+În modul standard GL_MODULATE, culoarea obiectului este combinată multiplicativ cu textura.
+→ Textura capătă nuanța dată de culoarea setată.
+De exemplu:
+
+dacă setăm o culoare albastră, textura va avea o tentă albastră;
+
+culorile mai închise diminuează luminozitatea texturii.
+
+În modul GL_REPLACE, culoarea obiectului este ignorată complet.
+ Se afișează doar textura originală, fără modificări.
+
+
+4. Diferențe între o scenă cu iluminare activată și una fără iluminare pentru obiecte texturate
+
+Iluminare activată:
+
+Textura este influențată de orientarea față de sursele de lumină.
+
+Apar variații de luminozitate, umbre, evidențiere, ceea ce conferă volum și realism.
+
+Aspectul general este similar cu materialele reale, datorită contribuțiilor difuze și speculare.
+
+Iluminare dezactivată:
+
+Textura este afișată exact cu culorile sale originale, fără efecte de lumină.
+
+Aspectul este uniform, “plat”, fără umbre.
+
+Obiectul pare mai puțin tridimensional.
